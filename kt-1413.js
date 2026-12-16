@@ -1,12 +1,12 @@
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PROMPT="Help me connect this bot to Kloudy. If you have a terminal, run npx kloudy@latest setup. Show me the account approval step and wait for me to confirm it. Then configure this bot’s MCP client with npx kloudy@latest mcp using my approved bot profile. If you cannot run commands, walk me through the steps. Never ask me to paste a password or token into chat.";
-const isAndroid=/Android/i.test(navigator.userAgent), isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
 const enc=encodeURIComponent(PROMPT);
 const BOTS={
- grok:{name:'Grok Bot',img:'/assets/bots/grokbot.png',open:'grokbot://app/v1/prompt?text='+enc,note:'Requires Grok Bot. If the app does not open, copy the prompt and paste it into the correct chat.'},
- dots:{name:'Dots',img:'/assets/bots/dots.png',open:'https://chatgpt.com/?q='+enc,note:'Opens ChatGPT. Check that you are in your Dots chat before sharing.'},
- duet:{name:'Duet',img:'/emulator/art/duet.svg',open:'https://claude.ai/new?q='+enc,note:'Opens Claude. Choose your Duet conversation if needed.'},
- muse:{name:'Muse',img:'/assets/bots/muse.png',open:'https://www.messenger.com/',note:'Choose your Muse conversation in Messenger, then paste the prompt.'}
+ grok:{name:'Grok Bot',img:'/assets/bots/grokbot.png',open:'grokbot://app/v1/prompt?text='+enc,app:'Grok Bot',note:'If Grok Bot is not installed, use the web link below and paste the prompt there.'},
+ dots:{name:'Dots',img:'/assets/bots/dots.png',open:'https://chatgpt.com/?q='+enc,app:'ChatGPT',note:'Choose your Dots conversation in ChatGPT. If the prompt is missing, paste the copy there.'},
+ duet:{name:'Duet',img:'/emulator/art/duet.svg',open:'https://claude.ai/new?q='+enc,app:'Claude',note:'Choose your Duet conversation in Claude. If the prompt is missing, paste the copy there.'},
+ muse:{name:'Muse',img:'/assets/bots/muse.png',open:'https://www.messenger.com/',app:'Messenger',note:'Choose your Muse conversation in Messenger, then paste the prompt.'}
 };
 async function copy(t,btn){
  let copied=false;
@@ -14,26 +14,59 @@ async function copy(t,btn){
    const el=document.createElement('textarea');el.value=t;el.readOnly=true;el.style.cssText='position:fixed;opacity:0';
    document.body.append(el);el.select();try{copied=document.execCommand('copy')}catch{}el.remove()
  }
- if(btn){clearTimeout(btn.timer);btn.textContent=copied?'Copied':'Select text';btn.timer=setTimeout(()=>btn.textContent='Copy',1800)}
+ if(btn){clearTimeout(btn.timer);btn.textContent=copied?'Copied':'Select text';btn.timer=setTimeout(()=>btn.textContent=btn.id==='popCopy'?'Copy prompt':'Copy',1800)}
  if(!copied&&btn){const range=document.createRange();range.selectNodeContents(btn.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(range)}
  return copied
 }
 const pop=$('#pop');let last=null;
 function openPop(k){
- const b=BOTS[k];if(!b)return;last=document.activeElement;$('#popImg').src=b.img;$('#popTitle').textContent='Install with '+b.name;
+ const b=BOTS[k];if(!b)return;last=document.activeElement;$('#popImg').src=b.img;$('#popTitle').textContent='Try Kloudy with '+b.name;
  $('#popPrompt').textContent=PROMPT;
- $('#popStep').textContent=k==='muse'?'Copy the prompt, then open your chat.':'Open your bot with this prompt. If the prompt is missing, copy it here and paste it in your chat.';
- const o=$('#popOpen');o.hidden=false;o.href=b.open;o.textContent='Open '+b.name;
+ $('#popStep').textContent='Use your own '+b.name+' chat. Copy this prompt, open '+b.app+' and send it to start setup.';
+ clearTimeout($('#popCopy').timer);$('#popCopy').textContent='Copy prompt';
+ const o=$('#popOpen');o.hidden=false;o.href=b.open;o.textContent='Open '+b.app;
  if(b.open.startsWith('https:')){o.target='_blank'}else{o.removeAttribute('target')}
  $('#popFallback').hidden=k!=='grok';$('#popFallback').href='https://grok.com/';
- $('#popNote').textContent=b.note;pop.hidden=false;$('#popCopy').focus()
+ $('#popNote').textContent=b.note;pop.hidden=false;$('#popCopy').focus({preventScroll:true});$('.kt-pop-card').scrollTop=0
 }
-function closePop(){pop.hidden=true;if(last)last.focus()}
+function closePop(){pop.hidden=true;if(last)last.focus({preventScroll:true})}
 $$('.kt-bot').forEach(b=>b.addEventListener('click',()=>openPop(b.dataset.bot)));
 $('#popClose').addEventListener('click',closePop);pop.addEventListener('click',e=>{if(e.target===pop)closePop()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden)closePop()});
 $('#popCopy').addEventListener('click',e=>copy(PROMPT,e.currentTarget));
 $$('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.copy,b)));
-const ga=$('#getapp'),gn=$('#getappnote');if(ga){if(isIOS){ga.removeAttribute('download');ga.href='#waitlist';ga.querySelector('span').textContent='iPhone coming soon';gn.textContent='Join the waitlist'}else if(isAndroid){gn.textContent='BotBar for Android'}else{gn.textContent='Android APK · PC soon'}}
+// Keep the sticky bar useful on iPhones without offering an APK there.
+if(isIOS){
+ const app=$('#getapp');app.removeAttribute('download');app.href='#demo';
+ app.querySelector('span').textContent='Try demo';$('#getappnote').hidden=true;
+}
+// One short introduction. The labels remain available when motion is disabled.
+function invite(){
+ const tiles=$$('.kt-bot'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(reduced.matches || scrollY>8 || (location.hash && location.hash!=='#top') || document.hidden || !pop.hidden)return;
+ let active, timer, index=0;
+ const events=new AbortController(), opts={signal:events.signal};
+ function finish(){
+  events.abort();clearTimeout(timer);active?.classList.remove('is-showing')
+ }
+ function next(){
+  active?.classList.remove('is-showing');
+  active=tiles[index++];
+  if(!active){finish();return}
+  active.classList.add('is-showing');
+  timer=setTimeout(next,1160)
+ }
+ for(const name of ['scroll','keydown','click','pagehide'])addEventListener(name,finish,{...opts,passive:true});
+ document.addEventListener('visibilitychange',finish,opts);
+ reduced.addEventListener('change',finish,opts);
+ timer=setTimeout(next,380)
+}
+invite();
+document.addEventListener('keydown',e=>{
+ if(pop.hidden||e.key!=='Tab')return;
+ const items=[...pop.querySelectorAll('button,a[href]')].filter(x=>!x.hidden);
+ if(e.shiftKey && document.activeElement===items[0]){e.preventDefault();items.at(-1).focus()}
+ else if(!e.shiftKey && document.activeElement===items.at(-1)){e.preventDefault();items[0].focus()}
+});
 const pr=$('#progress');addEventListener('scroll',()=>{const h=document.documentElement;pr.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(el=>io.observe(el));
 if(location.hash.length>1){const tg=document.getElementById(location.hash.slice(1));if(tg){$$('.reveal').forEach(x=>x.classList.add('in'));const de=document.documentElement;de.style.scrollBehavior='auto';tg.scrollIntoView();setTimeout(()=>{de.style.scrollBehavior=''},50)}}

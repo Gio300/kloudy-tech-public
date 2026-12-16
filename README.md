@@ -32,3 +32,9 @@ Run `npm test` on Node 23 or newer. The [integration harness](test/room-with-pri
 [Desktop](docs/desktop-demo.png) · [Phone](docs/mobile-result.png) · [Live endpoint checks](docs/live-check.json)
 
 The site uses the existing BotBar design assets and the original owner's approved media. The emulator's Muse, Dots and Grok Bot artwork matches the corresponding packaged 1412 artwork. Duet uses a vector rendering based on the supplied orange loop reference. The site and its marks belong to their respective owners. No rights in third-party services or branding are granted by public source access.
+
+## Trying a bot from the top bar
+
+The four real-app shortcuts on the [homepage](https://kloudy.tech/) are separate from the in-page practice room. On arrival the invitation highlights each tile once. Touch users see “Tap a bot to try it”. Keyboard, scroll and click interaction stop the invitation. Reduced motion keeps the label and omits movement. Users review the setup prompt and choose where to open it. Provider availability, app sign-in and prompt prefill depend on the destination.
+
+The 2026-12-15 [live desktop](docs/invite-desktop.png) and [phone layout](docs/invite-mobile.png) checks covered four targets, dialog instructions and destinations, animated callout taps, dismissal and keyboard focus. Repeat with Playwright 1.57 and Chromium using `node test/invitation.mjs live ./screenshots` or `node test/invitation.mjs local ./screenshots .`. The six viewport sizes were 320, 375, 390, 768, 1024 and 1440 pixels. The test stops at the outgoing links. No third-party app, bot account or installation is verified by these checks.

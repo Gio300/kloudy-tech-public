@@ -7,6 +7,7 @@
 <meta property="og:title" content="Kloudy Keyboard — connect your bots right from your keyboard"><meta property="og:description" content="Install Kloudy into your bot with one prompt."><meta property="og:image" content="https://kloudy.tech/assets/img/bot-teams.jpg"><meta property="og:url" content="https://kloudy.tech/"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/light.css"><link rel="stylesheet" href="/kt.css?v=4">
+<link rel="stylesheet" href="/try-bots.css">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/botbar-mark.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-32.png"><link rel="apple-touch-icon" href="/assets/brand/icon-180.png">
 <!-- The production build supplies its waitlist endpoint here. -->
 <meta name="theme-color" content="#f3f2f0">
@@ -19,25 +20,25 @@
   <a class="btn sm" href="#waitlist">Join waitlist</a>
 </header>
 
-<div class="kt-sticky" id="installbar" role="region" aria-label="Install and work with your bot now">
+<div class="kt-sticky" id="installbar" role="region" aria-label="Try Kloudy with your own bot">
   <div class="kt-sticky-in">
-    <p class="kt-sticky-t">Install and work with your bot now.</p>
+    <p class="kt-sticky-t"><span><span class="kt-click">Click</span><span class="kt-touch">Tap</span> a bot to try it</span><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h21m-6-6 6 6-6 6"/></svg></p>
     <div class="kt-bots">
-      <button class="kt-bot" data-bot="grok"><img src="/assets/bots/grokbot.png" alt="" width="40" height="40"><span>Grok Bot</span></button>
-      <button class="kt-bot" data-bot="dots"><img src="/assets/bots/dots.png" alt="" width="40" height="40"><span>Dots</span></button>
-      <button class="kt-bot" data-bot="muse"><img src="/assets/bots/muse.png" alt="" width="40" height="40"><span>Muse</span></button>
-      <button class="kt-bot" data-bot="duet"><img src="/emulator/art/duet.svg" alt="" width="40" height="40"><span>Duet</span></button>
+      <button class="kt-bot" data-bot="grok" aria-label="Try Grok Bot" aria-haspopup="dialog" aria-controls="pop"><img src="/assets/bots/grokbot.png" alt="" width="40" height="40"><span>Grok Bot</span><i class="kt-invite" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2 1 18 11 11 12 15 18 12 20 8 13 3 18Z"/></svg>Try Grok Bot</i></button>
+      <button class="kt-bot" data-bot="dots" aria-label="Try Dots" aria-haspopup="dialog" aria-controls="pop"><img src="/assets/bots/dots.png" alt="" width="40" height="40"><span>Dots</span><i class="kt-invite" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2 1 18 11 11 12 15 18 12 20 8 13 3 18Z"/></svg>Try Dots</i></button>
+      <button class="kt-bot" data-bot="muse" aria-label="Try Muse" aria-haspopup="dialog" aria-controls="pop"><img src="/assets/bots/muse.png" alt="" width="40" height="40"><span>Muse</span><i class="kt-invite" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2 1 18 11 11 12 15 18 12 20 8 13 3 18Z"/></svg>Try Muse</i></button>
+      <button class="kt-bot" data-bot="duet" aria-label="Try Duet" aria-haspopup="dialog" aria-controls="pop"><img src="/emulator/art/duet.svg" alt="" width="40" height="40"><span>Duet</span><i class="kt-invite" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2 1 18 11 11 12 15 18 12 20 8 13 3 18Z"/></svg>Try Duet</i></button>
     </div>
-    <a class="kt-app" id="getapp" href="https://kloudy.tech/download/BotBar-Android-1412.apk" download><img src="/assets/brand/botbar-mark-white.svg" alt="" width="20" height="15"><span>Get the app</span><small id="getappnote">Android · PC &amp; iPhone soon</small></a>
+    <a class="kt-app" id="getapp" href="https://kloudy.tech/download/BotBar-Android-1412.apk" download><img src="/assets/brand/botbar-mark-white.svg" alt="" width="20" height="15"><span>Get the app</span><small id="getappnote">Android APK</small></a>
   </div>
 </div>
 
-<div class="kt-pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle" hidden>
+<div class="kt-pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle" aria-describedby="popStep" hidden>
   <div class="kt-pop-card">
     <button class="px" id="popClose" aria-label="Close">×</button>
-    <div class="kt-pop-head"><img id="popImg" src="/assets/bots/grokbot.png" alt="" width="48" height="48"><h3 id="popTitle">Install with Grok Bot</h3></div>
+    <div class="kt-pop-head"><img id="popImg" src="/assets/bots/grokbot.png" alt="" width="48" height="48"><h3 id="popTitle">Try Kloudy with Grok Bot</h3></div>
     <p class="kt-pop-step" id="popStep">1. Copy this prompt. 2. Open your bot and paste it.</p>
-    <div class="kt-copy"><code id="popPrompt"></code><button class="btn sm" id="popCopy">Copy</button></div>
+    <div class="kt-copy"><code id="popPrompt"></code><button class="btn sm" id="popCopy" aria-live="polite">Copy prompt</button></div>
     <a class="btn big kt-open" id="popOpen" href="#" rel="noopener">Open Grok Bot</a>
     <p class="fine" id="popNote"></p><a id="popFallback" rel="noopener noreferrer" target="_blank" hidden>Open Grok on the web</a>
   </div>
@@ -114,5 +115,5 @@
 </section>
 
 <footer><img class="logo-full" src="/assets/brand/botbar-logo.png" alt="botbar" width="96" height="89"><br>© 2026 NV Care Solutions Inc, DBA TensorVerse · kloudy.tech<br><a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a> · <a href="https://kloudy.ai/">kloudy.ai</a> · <a href="https://botbar.io/">botbar.io</a></footer>
-<script src="/kt-1413.js" defer></script>
+<script src="/kt-1413.js?v=5" defer></script>
 </body></html>
