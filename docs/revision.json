@@ -1,0 +1,17 @@
+{
+  "emulator/art/dots.png": "c791a1812b6a97e620615ce80f3957894c64825a234cfe60907099e161e4ca76",
+  "emulator/art/duet.svg": "be948408269673ad23b98b094202d4c0a8f7d02c32ce85f5912811aacbe124d3",
+  "emulator/art/grokbot.png": "f2b6fa8b6b91bc679ec2825fc88e7082fed6a14a5b8c9c11edf8e48ecb7de2e9",
+  "emulator/art/mark.svg": "18506136ab58115e0267506415052e24ef4db7f5aa9c6d1349db685c0ffe1ace",
+  "emulator/art/muse.png": "f1d8d3e87e063bc397f9c4767f7cdca1b85a3483be793337f70dc85eab0e8ed7",
+  "emulator/botbar.js": "a300fa5a0a2d443839b85282a4a31cf0a1dfb0ce4fd0d9f207b1f808e5bc6dfe",
+  "emulator/demo.css": "de66171add9b1489c5ad589d2d5b6f0c0c7474bbaff48edbe831656f2b34a0c6",
+  "emulator/guard.js": "36149cc2d19c251b000d558be352df8c6124902aea22804e29df34d7ef402e6a",
+  "emulator/index.html": "12a576f5605aa4729a2a728aa6d084533cd40bb1ae1fa918e185bcce8eacd9cc",
+  "emulator/practice.js": "0e4c617529b6763fb5f09c57e35e2f58885278c6599169f248891bb408f0aa20",
+  "emulator/standalone.css": "8fdccb7cf0138127611c1a0a6945f2d0cfbf6a429fa1bcd1d1dbbb04775d60dc",
+  "emulator/tools.js": "fd903e0312c0fcc4caa4cad2cb60a59e6fa7d667b1dbb59e459725b0b7cc4b82",
+  "interlink/connector.mjs": "cd244fc72aeb4f3ab9dca4ad6b13f689245507a2b2b203aea8be3fb2d5c38d07",
+  "interlink/Save-Interlink.ps1": "3f4bc7eb5810f721c00caadb49286158f3eebac3615401eed79f1374c7ac5e69",
+  "interlink/windows.mjs": "e914a9d30bbb7dc4322f1338c2451d381788c4ae02f23e5e215a22605a33b11c"
+}

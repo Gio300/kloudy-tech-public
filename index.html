@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kloudy Keyboard — connect your bots right from your keyboard</title>
+<meta name="description" content="Kloudy Keyboard connects your bots right from your keyboard. Download BotBar, the keyboard app, and connect Grok Bot, Dots, Muse or Duet to each other and to 13,000+ tools. Run by TensorVerse.">
+<link rel="canonical" href="https://kloudy.tech/">
+<meta property="og:title" content="Kloudy Keyboard — connect your bots right from your keyboard"><meta property="og:description" content="Install Kloudy into your bot with one prompt."><meta property="og:image" content="https://kloudy.tech/assets/img/bot-teams.jpg"><meta property="og:url" content="https://kloudy.tech/"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/light.css"><link rel="stylesheet" href="/kt.css?v=4">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/botbar-mark.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-32.png"><link rel="apple-touch-icon" href="/assets/brand/icon-180.png">
+<!-- The production build supplies its waitlist endpoint here. -->
+<meta name="theme-color" content="#f3f2f0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TensorVerse","legalName":"NV Care Solutions Inc","url":"https://kloudy.tech/","logo":"https://kloudy.tech/assets/brand/icon-512.png"}</script>
+</head><body>
+<div class="progress" id="progress"></div>
+<header class="nav kt-nav">
+  <a class="brand" href="#top" style="display:inline-flex;align-items:center;gap:7px;letter-spacing:-1px;color:white;background:#17181c;border-radius:12px;padding:6px 12px;font-size:21px"><img src="/assets/brand/botbar-mark-white.svg" alt="" width="25" height="18">botbar</a>
+  <nav><a href="#how">How it works</a><a href="#watch">Watch</a><a href="#demo">Try it</a><a href="#devices">Devices</a><a href="#patents">Patents</a><a href="#about">About</a><a href="#waitlist">Waitlist</a></nav>
+  <a class="btn sm" href="#waitlist">Join waitlist</a>
+</header>
+
+<div class="kt-sticky" id="installbar" role="region" aria-label="Install and work with your bot now">
+  <div class="kt-sticky-in">
+    <p class="kt-sticky-t">Install and work with your bot now.</p>
+    <div class="kt-bots">
+      <button class="kt-bot" data-bot="grok"><img src="/assets/bots/grokbot.png" alt="" width="40" height="40"><span>Grok Bot</span></button>
+      <button class="kt-bot" data-bot="dots"><img src="/assets/bots/dots.png" alt="" width="40" height="40"><span>Dots</span></button>
+      <button class="kt-bot" data-bot="muse"><img src="/assets/bots/muse.png" alt="" width="40" height="40"><span>Muse</span></button>
+      <button class="kt-bot" data-bot="duet"><img src="/emulator/art/duet.svg" alt="" width="40" height="40"><span>Duet</span></button>
+    </div>
+    <a class="kt-app" id="getapp" href="https://kloudy.tech/download/BotBar-Android-1412.apk" download><img src="/assets/brand/botbar-mark-white.svg" alt="" width="20" height="15"><span>Get the app</span><small id="getappnote">Android · PC &amp; iPhone soon</small></a>
+  </div>
+</div>
+
+<div class="kt-pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle" hidden>
+  <div class="kt-pop-card">
+    <button class="px" id="popClose" aria-label="Close">×</button>
+    <div class="kt-pop-head"><img id="popImg" src="/assets/bots/grokbot.png" alt="" width="48" height="48"><h3 id="popTitle">Install with Grok Bot</h3></div>
+    <p class="kt-pop-step" id="popStep">1. Copy this prompt. 2. Open your bot and paste it.</p>
+    <div class="kt-copy"><code id="popPrompt"></code><button class="btn sm" id="popCopy">Copy</button></div>
+    <a class="btn big kt-open" id="popOpen" href="#" rel="noopener">Open Grok Bot</a>
+    <p class="fine" id="popNote"></p><a id="popFallback" rel="noopener noreferrer" target="_blank" hidden>Open Grok on the web</a>
+  </div>
+</div>
+
+<section class="hero kt-hero" id="top">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="hero-copy reveal">
+    <p class="kick">k l o u d y &nbsp; k e y b o a r d</p>
+    <h1><span class="grad">Kloudy Keyboard.</span> Connect your bots right from your keyboard.</h1>
+    <p class="sub-tag">Grok Bot, Dots, Muse and Duet, one tap away in every app.</p>
+    <p class="lede">The Kloudy Keyboard puts your bots in the one place every app already has: your keyboard. Talk to them, hand work from one bot to another, and reach more than 13,000 tools through Kloudy. <a href="#demo" style="text-decoration:underline">Try the keyboard.</a></p>
+    <div class="cta-row">
+      <div class="kt-copy kt-copy-hero"><code>npx kloudy@latest setup</code><button class="btn sm" data-copy="npx kloudy@latest setup">Copy</button></div>
+      <a class="btn big" href="https://kloudy.tech/download/BotBar-Android-1412.apk" download><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3v11.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4L11 14.2V3h1zM5 19h14v2H5z"/></svg><span>Download the BotBar keyboard</span></a>
+    </div>
+    <p class="fine">BotBar keyboard 1412 · Android test APK · PC and iPhone coming soon · Already have a bot? Copy the command to add Kloudy to it.</p>
+  </div>
+  <div class="hero-kb reveal delay"><img class="kt-hero-img" src="/assets/shots/kb-land.webp" alt="The Kloudy Keyboard in BotBar, with bots above the keys" loading="eager"></div>
+</section>
+
+<section class="watch kt-watch" id="watch">
+  <div class="sec-head reveal"><p class="kick">t h e &nbsp; s y s t e m</p><h2>This is the system you'll be using.</h2><p>BotBar is the Kloudy Keyboard app. Your bots meet on the keys, and Kloudy lets them reach the tools.</p></div>
+  <figure class="kt-video reveal"><video controls preload="none" playsinline poster="/assets/video/botbar-main.jpg" src="https://kloudy.tech/assets/video/botbar-main.mp4"></video></figure>
+  <botbar-demo id="demo">Enable JavaScript to try the keyboard.</botbar-demo>
+  <script type="module" src="/emulator/botbar.js"></script>
+</section>
+
+<section class="kt-how" id="how">
+  <div class="sec-head reveal"><p class="kick">u n d e r &nbsp; t h e &nbsp; k e y s</p><h2>Bot to bot. 13,000+ tools.</h2><p>When you send from the keyboard, Kloudy finds the tools and hands work between bots. That only holds up when every tool says exactly what it needs.</p></div>
+  <div class="kt-cards reveal">
+    <div class="sc"><b>13,000+ tools</b><span>Kloudy indexes more than 13,000 tools and MCP servers so your bot can find the right one by asking, not by guessing.</span></div>
+    <div class="sc"><b>Every tool has parameters</b><span>Each tool lists what it takes in and what it gives back: types, limits and permissions. That's how one tool's output can safely become the next tool's input.</span></div>
+    <div class="sc"><b>Combinations, not guesses</b><span>Because the parameters line up, Kloudy can check that a chain of tools fits together before anything runs, and route the work to the bot that should do it.</span></div>
+    <div class="sc"><b>Bot to bot</b><span>One bot can pass its result to another. In the keyboard demo, Interlink Guard shows when an action is allowed, needs approval or stays blocked.</span></div>
+  </div>
+  <div class="kt-flow reveal" aria-hidden="true"><span>your bot</span><i></i><span>ask kloudy</span><i></i><span>pick tools</span><i></i><span>check parameters</span><i></i><span>combine</span><i></i><span>done</span></div>
+</section>
+
+<section class="kt-devices" id="devices">
+  <div class="sec-head reveal"><p class="kick">e v e r y &nbsp; s u r f a c e</p><h2>Your keyboard, on every screen.</h2><p>Same bots, same tools, on your phone and fold today, with PC next.</p></div>
+  <div class="kt-dev reveal">
+    <div class="kt-pc"><div class="kt-pc-screen"><img src="/assets/img/bot-network.jpg" alt="Kloudy on a PC" loading="lazy"></div><div class="kt-pc-base"></div><p>PC</p></div>
+    <div class="kt-fold"><div class="kt-fold-screen"><img src="/assets/shots/kb-land.webp" alt="BotBar on a Fold" loading="lazy"></div><p>Fold</p></div>
+    <div class="kt-phone"><div class="kt-phone-screen"><img src="/assets/shots/voice-listen.webp" alt="BotBar on a phone" loading="lazy"></div><p>Phone</p></div>
+  </div>
+</section>
+
+<section class="sec-patent" id="patents"><div class="sec-head reveal"><p class="kick">p a t e n t s</p><h2>Built different. Protected.</h2></div>
+ <div class="pat reveal">
+  <div class="sc"><b>QVault</b><span>Designed to help protect access keys. Patent pending.</span></div>
+  <div class="sc"><b>BotBar</b><span>Links one bot name to your keyboard, browser, apps and BotBoozle, so your bot goes by one name everywhere. Patent pending.</span></div>
+ </div></section>
+
+<section class="kt-about" id="about">
+  <div class="sec-head reveal"><p class="kick">a b o u t &nbsp; u s</p><h2>We build for the bot wide web.</h2></div>
+  <div class="kt-about-in reveal">
+    <img src="/assets/img/muse-pays-bill.webp" alt="Muse helping pay a bill from the keyboard" loading="lazy">
+    <div><p>NV Care Solutions Inc is a medical technology company doing business as TensorVerse. We build Kloudy, which connects bots to tools and to each other; BotBar, the keyboard and app where your bots live; and BotBoozle, where bigger bots get built.</p>
+    <p>We want every bot, from any company, to be able to find the right tool, use it safely and hand off to the next bot, with you in control.</p></div>
+  </div>
+</section>
+
+<section class="kt-wait" id="waitlist">
+  <div class="sec-head reveal"><p class="kick">w a i t l i s t</p><h2>Be first to try it.</h2><p>Leave your email and we'll let you know when new pieces are ready.</p></div>
+  <form class="kt-form reveal" id="wform" novalidate>
+    <input type="text" name="name" aria-label="Your name (optional)" placeholder="Your name (optional)" maxlength="80" autocomplete="name">
+    <input type="email" name="email" aria-label="Email" placeholder="you@example.com" required maxlength="254" autocomplete="email">
+    <div class="kt-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <input type="hidden" name="t0" id="t0">
+    <button class="btn big" type="submit">Join the waitlist</button>
+    <p class="fine" id="wmsg" role="status"></p>
+  </form>
+</section>
+
+<footer><img class="logo-full" src="/assets/brand/botbar-logo.png" alt="botbar" width="96" height="89"><br>© 2026 NV Care Solutions Inc, DBA TensorVerse · kloudy.tech<br><a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a> · <a href="https://kloudy.ai/">kloudy.ai</a> · <a href="https://botbar.io/">botbar.io</a></footer>
+<script src="/kt-1413.js" defer></script>
+</body></html>

@@ -1,0 +1,78 @@
+[
+  {
+    "status": 200,
+    "path": "/",
+    "redirect": "",
+    "mime": "text/html; charset=utf-8",
+    "size": "",
+    "headerChecks": [
+      "HSTS",
+      "CSP frame-ancestors",
+      "Demo present",
+      "Both images retained"
+    ]
+  },
+  {
+    "status": 200,
+    "path": "/privacy",
+    "redirect": "",
+    "mime": "text/html; charset=utf-8",
+    "size": ""
+  },
+  {
+    "status": 200,
+    "path": "/terms",
+    "redirect": "",
+    "mime": "text/html; charset=utf-8",
+    "size": ""
+  },
+  {
+    "status": 200,
+    "path": "/sitemap.xml",
+    "redirect": "",
+    "mime": "text/xml",
+    "size": "338"
+  },
+  {
+    "status": 200,
+    "path": "/robots.txt",
+    "redirect": "",
+    "mime": "text/plain",
+    "size": "64"
+  },
+  {
+    "status": 200,
+    "path": "/emulator/",
+    "redirect": "",
+    "mime": "text/html; charset=utf-8",
+    "size": "456"
+  },
+  {
+    "status": 200,
+    "path": "/download/BotBar-Android-1412.apk",
+    "redirect": "",
+    "mime": "application/vnd.android.package-archive",
+    "size": "66835626"
+  },
+  {
+    "status": 200,
+    "path": "/assets/video/botbar-main.mp4",
+    "redirect": "",
+    "mime": "video/mp4",
+    "size": "22134787"
+  },
+  {
+    "status": 301,
+    "path": "http://kloudy.tech/",
+    "redirect": "https://kloudy.tech/",
+    "mime": "text/html",
+    "size": "167"
+  },
+  {
+    "status": 301,
+    "path": "https://www.kloudy.tech/",
+    "redirect": "https://kloudy.tech/",
+    "mime": "",
+    "size": "0"
+  }
+]

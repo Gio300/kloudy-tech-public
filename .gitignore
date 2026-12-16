@@ -1,0 +1,9 @@
+node_modules/
+screenshots/
+*.dpapi
+*.env*
+*.key
+*.pem
+*.apk
+*.mp4
+*.log

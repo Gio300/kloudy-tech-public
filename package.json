@@ -1,0 +1,11 @@
+{
+  "name": "kloudy-tech-public",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/guard.test.mjs test/tools.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.57.0"
+  }
+}
