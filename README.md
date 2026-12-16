@@ -38,3 +38,16 @@ The site uses the existing BotBar design assets and the original owner's approve
 The four real-app shortcuts on the [homepage](https://kloudy.tech/) are separate from the in-page practice room. On arrival the invitation highlights each tile once. Touch users see “Tap a bot to try it”. Keyboard, scroll and click interaction stop the invitation. Reduced motion keeps the label and omits movement. Users review the setup prompt and choose where to open it. Provider availability, app sign-in and prompt prefill depend on the destination.
 
 The 2026-12-15 [live desktop](docs/invite-desktop.png) and [phone layout](docs/invite-mobile.png) checks covered four targets, dialog instructions and destinations, animated callout taps, dismissal and keyboard focus. Repeat with Playwright 1.57 and Chromium using `node test/invitation.mjs live ./screenshots` or `node test/invitation.mjs local ./screenshots .`. The six viewport sizes were 320, 375, 390, 768, 1024 and 1440 pixels. The test stops at the outgoing links. No third-party app, bot account or installation is verified by these checks.
+
+## Public filing receipts
+
+The [filings section](https://kloudy.tech/#patents) links to one-page excerpts for QVault and BotBar. The numbers identify US provisional applications. Each PDF contains selectable filing details and a rendered portion of the first receipt page. Original applications, payment records and personal information stay private.
+
+On December 15, 2026, the published buttons opened both PDFs from Chromium at 1440, 390 and 320 pixels. Each response was HTTP 200 with PDF media type and matched the reviewed file byte for byte. See the [desktop screenshot](docs/patents-desktop.png) and [upper](docs/patents-phone.png) and [lower](docs/patents-phone-lower.png) phone layouts. These are touch emulations. The checks cover document delivery only.
+
+| File | SHA-256 |
+| --- | --- |
+| [QVault](patents/qvault-64172925.pdf) | `96f208375b58c6ae39f99d0059f1af29b27dd2135da513090968d06180480ef4` |
+| [BotBar](patents/botbar-64190956.pdf) | `8ae48d8dd975fed039fd6ab440513d0bd71ae03dffdb34b1e33c6ea7d8dc1f28` |
+
+From this folder with Playwright 1.57 and Chromium installed, run `node test/patents.mjs local ./screenshots .` or `node test/patents.mjs live ./screenshots .`. The local server and browser stop after each run. Use a fresh output directory for repeat checks.

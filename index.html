@@ -8,6 +8,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/light.css"><link rel="stylesheet" href="/kt.css?v=4">
 <link rel="stylesheet" href="/try-bots.css">
+<style>
+#patents .pat{max-width:1020px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+#patents .sc{display:flex;flex-direction:column;gap:10px;padding:clamp(18px,3vw,32px);background:white}
+#patents h3,#patents .filing-info{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+#patents h3{font:700 26px/1.25 'Space Grotesk',sans-serif;margin:0}
+#patents small{font:600 12px/1.5 Inter,sans-serif;color:#165d66;background:#e0f7f7;border-radius:40px;padding:4px 11px}
+#patents .sc p{margin:0;color:var(--mut);font-size:15px;line-height:1.55}
+#patents .sc .filing-id{color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+#patents .filing-info{border-top:1px solid var(--line);margin-top:auto;padding-top:14px;color:var(--mut);font-size:14px}
+#patents .sc .filing-id+p{padding-bottom:10px}
+#patents .sc a{display:inline-flex;align-items:center;gap:10px;min-height:44px;border-radius:30px;background:#13212c;padding:10px 16px;color:white;font-size:14px;line-height:1.4}
+#patents .sc a:hover{background:#095975}
+#patents .sc a:focus-visible{outline:3px solid #08718c;outline-offset:4px}
+</style>
 <link rel="icon" type="image/svg+xml" href="/assets/brand/botbar-mark.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-32.png"><link rel="apple-touch-icon" href="/assets/brand/icon-180.png">
 <!-- The production build supplies its waitlist endpoint here. -->
 <meta name="theme-color" content="#f3f2f0">
@@ -87,11 +101,30 @@
   </div>
 </section>
 
-<section class="sec-patent" id="patents"><div class="sec-head reveal"><p class="kick">p a t e n t s</p><h2>Built different. Protected.</h2></div>
+<section class="sec-patent" id="patents" aria-labelledby="filings-title">
+ <div class="sec-head reveal"><p class="kick">p a t e n t s</p><h2 id="filings-title">Our patent filings</h2>
+ <p>Each PDF shows the invention title and an excerpt from the original USPTO receipt for a U.S. provisional application.</p></div>
  <div class="pat reveal">
-  <div class="sc"><b>QVault</b><span>Designed to help protect access keys. Patent pending.</span></div>
-  <div class="sc"><b>BotBar</b><span>Links one bot name to your keyboard, browser, apps and BotBoozle, so your bot goes by one name everywhere. Patent pending.</span></div>
- </div></section>
+  <article class="sc">
+   <h3>QVault<small>Patent pending</small></h3>
+   <p class="filing-id">Application <strong>64/172,925</strong></p>
+   <p>Helps protect the access keys that bots use to connect to services.</p>
+   <div class="filing-info">
+    <time datetime="2026-10-09">October 9, 2026</time>
+    <a href="/patents/qvault-64172925.pdf" target="_blank" rel="noopener" aria-label="View QVault receipt (PDF, opens in a new tab)">View receipt (PDF) <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+   </div>
+  </article>
+  <article class="sc">
+   <h3>BotBar<small>Patent pending</small></h3>
+   <p class="filing-id">Application <strong>64/190,956</strong></p>
+   <p>Lets you reach the same bot by name from your keyboard, browser, apps and BotBoozle.</p>
+   <div class="filing-info">
+    <time datetime="2026-11-03">November 3, 2026</time>
+    <a href="/patents/botbar-64190956.pdf" target="_blank" rel="noopener" aria-label="View BotBar receipt (PDF, opens in a new tab)">View receipt (PDF) <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+   </div>
+  </article>
+ </div>
+</section>
 
 <section class="kt-about" id="about">
   <div class="sec-head reveal"><p class="kick">a b o u t &nbsp; u s</p><h2>We build for the bot wide web.</h2></div>
